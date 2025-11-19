@@ -1,0 +1,159 @@
+/* Netflix-style Profile Selection */
+
+.page {
+  background-color: #000;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: 2.8rem;
+  font-weight: 600;
+  margin-bottom: 3rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 2.5rem;
+  justify-items: center;
+  width: 80%;
+  max-width: 800px;
+}
+
+.profileCard {
+  width: 140px;
+  height: 140px;
+  background-color: #222;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.profileCard:hover {
+  transform: scale(1.08);
+  filter: brightness(1.2);
+}
+
+.profileLetter {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: #ccc;
+}
+
+.profileName {
+  margin-top: 0.7rem;
+  font-size: 1.1rem;
+  text-align: center;
+  color: #ccc;
+  transition: color 0.3s ease;
+}
+
+.profileCard:hover + .profileName {
+  color: #fff;
+}
+
+/* Add button card */
+.addCard {
+  border: 2px solid #555;
+  background-color: #111;
+}
+
+.addIcon {
+  font-size: 3.5rem;
+  color: #777;
+  transition: color 0.3s ease;
+}
+
+.addCard:hover .addIcon {
+  color: white;
+}
+
+.addText {
+  margin-top: 0.7rem;
+  font-size: 1rem;
+  color: #777;
+}
+
+.addCard:hover + .addText {
+  color: white;
+}
+
+/* Modal styles */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background-color: #111;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  width: 300px;
+  text-align: center;
+}
+
+.modal h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal input {
+  width: 100%;
+  padding: 0.7rem;
+  border: none;
+  border-radius: 6px;
+  outline: none;
+  margin-bottom: 1.2rem;
+  font-size: 1rem;
+}
+
+.modalButtons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.saveBtn {
+  background-color: #e50914;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.saveBtn:hover {
+  background-color: #b00710;
+}
+
+.cancelBtn {
+  background-color: #444;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.cancelBtn:hover {
+  background-color: #666;
+}

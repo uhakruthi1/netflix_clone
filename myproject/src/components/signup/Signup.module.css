@@ -1,0 +1,23 @@
+:global(html, body, #root) {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  overflow-y: auto;
+  color: #fff;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+   background:rgb(0,0,0,0.5);
+}
+.signupcontainer{
+    position: relative;
+    height: 100%;
+  width: 100%;
+  margin: 0;
+    display: flex;
+    margin-bottom:5%;
+    flex-direction: column;
+    margin-top: 5%;
+ 
+
+}

@@ -1,0 +1,364 @@
+/* Background and layout */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #1e3a8a, #000000); /* blue → black */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navigation bar */
+.navBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.8); /* black with opacity */
+  color: white;
+
+  width: 100vw;
+  height: 70px;
+  padding: 0 2rem;
+  
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  margin: 0;
+}
+
+/* User button on left */
+.leftSection {
+  position: absolute;
+  left: 2rem;
+}
+
+.userButton {
+  background-color: transparent;
+  border: 1px solid #e5e5e5;
+  color: #ffffff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.userButton:hover {
+  background-color: #e50914; /* Netflix red hover */
+  border-color: #e50914;
+}
+
+/* Center nav links */
+.navLinks {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+}
+
+.navLinks a {
+  color: #e5e5e5;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.navLinks a:hover {
+  color: #e50914; /* Netflix red hover */
+}
+
+/* My Netflix button */
+.myNetflix {
+  background-color: transparent;
+
+  color: #ffffff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.myNetflix:hover {
+  background-color: #e50914;
+  border-color: #e50914;
+}
+
+/* Netflix logo on right */
+.rightSection {
+  position: absolute;
+  right: 2rem;
+}
+
+.logo {
+  height: 45px;
+  width: auto;
+}
+/* === Main content === */
+.content {
+  margin-top: 80px; /* offset navbar */
+  padding: 1rem 2rem;
+  width: 100%;
+  color: white;
+}
+
+/* === Movie rows === */
+.row {
+  margin-bottom: 2rem;
+}
+
+.rowTitle {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* === Scrollable movie list === */
+.rowPosters {
+  display: flex;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  gap: 1rem;
+  padding-bottom: 10px;
+}
+
+.rowPosters::-webkit-scrollbar {
+  display: none;
+}
+
+/* === Movie thumbnails === */
+.poster {
+  width: 180px;
+  border-radius: 6px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.poster:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+.container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #1e3a8a, #000);
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.navBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.8);
+  width: 100vw;
+  height: 70px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 0 2rem;
+  z-index: 1000;
+}
+
+.leftSection, .rightSection {
+  display: flex;
+  align-items: center;
+}
+
+.navLinks {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex: 1;
+}
+
+.userButton {
+  background: transparent;
+  border: 1px solid #fff;
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.logo {
+  height: 45px;
+}
+
+/* Rows */
+.content {
+  margin-top: 90px;
+  width: 100%;
+}
+
+.row {
+  margin: 2rem 0;
+}
+
+.rowTitle {
+  font-size: 1.5rem;
+  margin-left: 2rem;
+}
+
+.rowPosters {
+  display: flex;
+  overflow-x: scroll;
+  padding: 1rem 2rem;
+  gap: 1rem;
+}
+
+.posterContainer {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.posterContainer:hover {
+  transform: scale(1.2);
+  z-index: 10;
+}
+
+.poster {
+  width: 160px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Play button */
+.playButton {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.6);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.posterContainer:hover .playButton {
+  opacity: 1;
+}
+
+/* Modal for trailer */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modalContent {
+  position: relative;
+}
+
+.closeBtn {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  background: red;
+  border: none;
+  color: white;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+}
+.container {
+  min-height: 100vh;
+  background: #000;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+.navBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.8);
+  width: 100vw;
+  height: 70px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 0 2rem;
+  z-index: 1000;
+}
+
+.leftSection, .rightSection { display: flex; align-items: center; }
+.navLinks { display: flex; gap: 2rem; justify-content: center; flex: 1; }
+.userButton { background: transparent; border: 1px solid #fff; color: white; padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer; }
+.logo { height: 45px; }
+
+/* Featured Movie */
+.featured {
+  width: 100%;
+  height: 70vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 2rem;
+}
+
+.featuredInfo h1 { font-size: 3rem; margin-bottom: 1rem; }
+.featuredInfo p { font-size: 1rem; max-width: 50%; margin-bottom: 1rem; }
+
+.featuredButtons { display: flex; gap: 1rem; }
+.playBtn, .infoBtn {
+  background-color: rgba(51,51,51,0.7);
+  border: none;
+  color: white;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+.playBtn:hover, .infoBtn:hover { background-color: rgba(229,9,20,0.8); }
+
+/* Movie Rows */
+.content { margin-top: 80vh; }
+.row { margin: 2rem 0; }
+.rowTitle { font-size: 1.5rem; margin-left: 2rem; }
+.rowPosters { display: flex; overflow-x: scroll; gap: 1rem; padding: 1rem 2rem; }
+.poster { width: 160px; border-radius: 5px; cursor: pointer; transition: transform 0.3s ease; }
+.poster:hover { transform: scale(1.1); }
+
+/* Trailer Modal */
+.modalOverlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 2000;
+}
+.modalContent { position: relative; }
+.closeBtn {
+  position: absolute;
+  top: -20px; right: -20px;
+  background: red; border: none; color: white;
+  border-radius: 50%; font-size: 1.2rem;
+  padding: 0.2rem 0.5rem; cursor: pointer;
+}
